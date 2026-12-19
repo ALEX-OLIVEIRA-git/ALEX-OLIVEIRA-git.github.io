@@ -161,6 +161,8 @@
   .chips span { font-size: 14px; font-weight: 500; padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); }
   .links { display: flex; gap: 18px; font-weight: 600; font-size: 15px; }
   .links a { text-underline-offset: 4px; text-decoration-color: var(--accent); }
+  .shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 18px; background: #fff; }
+  .badge { font-size: 13px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin-left: 10px; vertical-align: middle; letter-spacing: 0; font-family: var(--body); }
 
   /* ---------- About / Stack ---------- */
   .two { display: grid; gap: 48px; grid-template-columns: 1fr; }
@@ -241,7 +243,22 @@
     <div class="wrap">
       <h2>Projetos selecionados</h2>
       <ul class="projects" id="projects-list">
-        <li class="empty">Os projetos aparecem aqui assim que forem publicados no <a href="https://github.com/ALEX-OLIVEIRA-git">GitHub</a>.</li>
+        <!-- Projeto fixo: o repositório do Vetrama é privado, então ele não vem da API do GitHub -->
+        <li class="project pinned" data-open="false">
+          <button type="button" aria-expanded="false">
+            <h3>Vetrama <span class="badge">Produto</span></h3>
+            <span class="plus" aria-hidden="true"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span>
+            <span class="tagline">Portal que transforma a foto de uma marca em arte vetorial pronta para produção de capachos e Wind Banners.</span>
+          </button>
+          <div class="detail"><div><div class="inner">
+            <img class="shot" src="img/vetrama.webp" width="1280" height="750" loading="lazy" alt="Página inicial do Vetrama: a foto de uma placa com o texto SUA MARCA vira um vetor reto e limpo.">
+            <p>O cliente envia uma foto da placa, do banner ou só o texto. O sistema lê o que está escrito (OCR), refaz as letras como vetor com fonte de verdade, corrige a curvatura do tecido e entrega SVG e PDF em escala 1:1 com cores exatas.</p>
+            <p>O cliente ajusta a arte no editor do navegador e confirma. Só então o pedido vai ao fornecedor, que envia a versão final para aprovação. Tem perfis de cliente, fornecedor e administrador, histórico por versão e mais de 200 testes automatizados.</p>
+            <div class="chips"><span>Python</span><span>Flask</span><span>OpenCV</span><span>Tesseract OCR</span><span>PostgreSQL</span><span>Docker</span></div>
+            <div class="links"><a href="mailto:oliveira.alex.art@outlook.com?subject=Vetrama">Código sob consulta</a></div>
+          </div></div></div>
+        </li>
+        <li class="empty">Os outros projetos aparecem aqui assim que forem publicados no <a href="https://github.com/ALEX-OLIVEIRA-git">GitHub</a>.</li>
       </ul>
     </div>
   </section>
@@ -401,7 +418,10 @@
     });
     list = list.slice(0, MAX_REPOS);
     if (!list.length) return;
-    document.getElementById("projects-list").innerHTML = list.map(repoItem).join("");
+    var ul = document.getElementById("projects-list");
+    var empty = ul.querySelector(".empty");
+    if (empty) empty.remove();
+    ul.insertAdjacentHTML("beforeend", list.map(repoItem).join(""));
   }
 
   (function loadRepos() {
