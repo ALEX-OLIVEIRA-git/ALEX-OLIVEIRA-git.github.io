@@ -248,12 +248,12 @@
           <button type="button" aria-expanded="false">
             <h3>Vetrama: da foto ao vetor <span class="badge">Produto</span></h3>
             <span class="plus" aria-hidden="true"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span>
-            <span class="tagline">Portal que transforma a foto de uma marca em arte vetorial pronta para produção de capachos e Wind Banners.</span>
+            <span class="tagline">Do celular do cliente à arte pronta para produzir: capachos e Wind Banners personalizados sem retrabalho.</span>
           </button>
           <div class="detail"><div><div class="inner">
             <img class="shot" src="img/vetrama.webp" width="1280" height="750" loading="lazy" alt="Página inicial do Vetrama: a foto de uma placa com o texto SUA MARCA vira um vetor reto e limpo.">
-            <p>O cliente envia uma foto da placa, do banner ou só o texto. O sistema lê o que está escrito (OCR), refaz as letras como vetor com fonte de verdade, corrige a curvatura do tecido e entrega SVG e PDF em escala 1:1 com cores exatas.</p>
-            <p>O cliente ajusta a arte no editor do navegador e confirma. Só então o pedido vai ao fornecedor, que envia a versão final para aprovação. Tem perfis de cliente, fornecedor e administrador, histórico por versão e mais de 200 testes automatizados.</p>
+            <p>O cliente tira uma foto da fachada, da placa ou do banner antigo e, em poucos minutos, vê a arte da própria marca pronta, com letras nítidas e cores fiéis. Não precisa ter o arquivo original nem saber usar programa de desenho.</p>
+            <p>Ele ajusta o que quiser no navegador e aprova. O fornecedor recebe tudo na medida certa para produzir, e cada versão fica registrada, o que acaba com o vai e volta de e-mails e com erros na produção.</p>
             <div class="chips"><span>Python</span><span>Flask</span><span>OpenCV</span><span>Tesseract OCR</span><span>PostgreSQL</span><span>Docker</span></div>
             <div class="links"><a href="mailto:oliveira.alex.art@outlook.com?subject=Vetrama">Código sob consulta</a></div>
           </div></div></div>
@@ -381,15 +381,23 @@
 
   // Nome e frase em linguagem simples para cada repositório (a parte técnica fica nas etiquetas).
   // Repositório que não estiver aqui aparece com o próprio nome e a descrição do GitHub.
+  // Título, frase e texto de cada projeto. Nomes atuais e antigos (o GitHub redireciona os antigos).
   var DISPLAY = {
-    "chatbot-insights": ["Relatório de conversas do chatbot", "Mostra o que os clientes perguntam e o chatbot não entende, e quando a conversa precisa ir para um atendente."],
-    "chatbot-insights-report": ["Relatório de conversas do chatbot", "Mostra o que os clientes perguntam e o chatbot não entende, e quando a conversa precisa ir para um atendente."],
-    "chatbot-insights-api": ["Painel do chatbot no Power BI", "Guarda as conversas do chatbot e entrega os indicadores para um painel no Power BI."],
-    "personal-finance-api": ["Controle de gastos pessoais", "Registra receitas e despesas por categoria e avisa quando o limite do mês é ultrapassado."],
-    "room-booking-api": ["Reserva de salas de reunião", "Agenda de salas que nunca deixa duas pessoas reservarem o mesmo horário, mesmo ao mesmo tempo."]
+    "chatbot-conversation-report": ["Relatório de conversas do chatbot", "Descubra onde o seu chatbot perde clientes e corrija primeiro o que mais pesa.", "Envie o histórico de conversas e receba um relatório pronto para a reunião: as perguntas que ficaram sem resposta, os momentos em que o cliente pediu um atendente e os assuntos em que o bot mais erra."],
+    "chatbot-insights": ["Relatório de conversas do chatbot", "Descubra onde o seu chatbot perde clientes e corrija primeiro o que mais pesa.", "Envie o histórico de conversas e receba um relatório pronto para a reunião: as perguntas que ficaram sem resposta, os momentos em que o cliente pediu um atendente e os assuntos em que o bot mais erra."],
+    "chatbot-powerbi-dashboard": ["Painel do chatbot no Power BI", "Acompanhe a qualidade do atendimento do seu chatbot num painel sempre atualizado.", "Quanto o bot entende, quantas conversas vão para um atendente e como está a satisfação, com filtros por canal e período. Os mesmos números ficam disponíveis para qualquer outra ferramenta da empresa."],
+    "chatbot-insights-api": ["Painel do chatbot no Power BI", "Acompanhe a qualidade do atendimento do seu chatbot num painel sempre atualizado.", "Quanto o bot entende, quantas conversas vão para um atendente e como está a satisfação, com filtros por canal e período. Os mesmos números ficam disponíveis para qualquer outra ferramenta da empresa."],
+    "expense-tracker": ["Controle de gastos pessoais", "Saiba para onde vai cada real e receba o alerta antes de estourar o orçamento.", "Registre receitas e despesas, defina um limite por categoria e veja o resumo do mês. Cada pessoa tem o próprio login, e os dados de uma conta nunca aparecem para outra."],
+    "personal-finance-api": ["Controle de gastos pessoais", "Saiba para onde vai cada real e receba o alerta antes de estourar o orçamento.", "Registre receitas e despesas, defina um limite por categoria e veja o resumo do mês. Cada pessoa tem o próprio login, e os dados de uma conta nunca aparecem para outra."],
+    "expense-tracker-web": ["Painel de controle de gastos", "Todo o seu dinheiro em uma tela, com gráficos fáceis de entender.", "Veja o mês de relance, lance gastos em segundos e acompanhe cada limite. Funciona direto no navegador, com uma demonstração pronta para testar sem cadastro."],
+    "personal-finance-web": ["Painel de controle de gastos", "Todo o seu dinheiro em uma tela, com gráficos fáceis de entender.", "Veja o mês de relance, lance gastos em segundos e acompanhe cada limite. Funciona direto no navegador, com uma demonstração pronta para testar sem cadastro."],
+    "meeting-room-booking": ["Reserva de salas de reunião", "Fim das reuniões marcadas na mesma sala e no mesmo horário.", "Cada horário tem um único dono, mesmo quando várias pessoas tentam reservar ao mesmo tempo. O administrador cadastra as salas e acompanha todas as reservas em um só lugar."],
+    "room-booking-api": ["Reserva de salas de reunião", "Fim das reuniões marcadas na mesma sala e no mesmo horário.", "Cada horário tem um único dono, mesmo quando várias pessoas tentam reservar ao mesmo tempo. O administrador cadastra as salas e acompanha todas as reservas em um só lugar."],
+    "meeting-room-booking-web": ["Agenda de salas de reunião", "Reserve uma sala em segundos, sem planilha e sem disputa.", "Veja a agenda do dia, escolha um horário livre e confirme. Se alguém chegou antes, o sistema mostra na hora quais horários ainda estão disponíveis."],
+    "room-booking-web": ["Agenda de salas de reunião", "Reserve uma sala em segundos, sem planilha e sem disputa.", "Veja a agenda do dia, escolha um horário livre e confirme. Se alguém chegou antes, o sistema mostra na hora quais horários ainda estão disponíveis."]
   };
   function displayInfo(r) {
-    return DISPLAY[String(r.name).toLowerCase()] || [r.name, r.description || "Repositório no GitHub"];
+    return DISPLAY[String(r.name).toLowerCase()] || [r.name, r.description || "Repositório no GitHub", ""];
   }
 
   function esc(s) {
@@ -413,7 +421,7 @@
         '<span class="tagline">' + esc(displayInfo(r)[1]) + "</span>" +
       "</button>" +
       '<div class="detail"><div><div class="inner">' +
-        "<p>Atualizado em " + esc(when) + ".</p>" +
+        (displayInfo(r)[2] ? "<p>" + esc(displayInfo(r)[2]) + "</p>" : "<p>Atualizado em " + esc(when) + ".</p>") +
         '<div class="chips">' + chips + "</div>" +
         '<div class="links"><a href="' + esc(r.html_url) + '">Ver o código no GitHub</a>' + demo + "</div>" +
       "</div></div></div></li>";
