@@ -379,16 +379,17 @@
   var GITHUB_USER = "ALEX-OLIVEIRA-git";
   var MAX_REPOS = 6;
 
-  // Nome de exibição de cada repositório (o nome técnico continua no link "Código").
-  // Repositório que não estiver aqui aparece com o próprio nome.
-  var DISPLAY_NAMES = {
-    "chatbot-insights-report": "Chatbot Insights: relatório de conversas",
-    "chatbot-insights-api": "Chatbot Insights: API e Power BI",
-    "personal-finance-api": "Finanças Pessoais: API em Java",
-    "room-booking-api": "Reserva de Salas: API em Java"
+  // Nome e frase em linguagem simples para cada repositório (a parte técnica fica nas etiquetas).
+  // Repositório que não estiver aqui aparece com o próprio nome e a descrição do GitHub.
+  var DISPLAY = {
+    "chatbot-insights": ["Relatório de conversas do chatbot", "Mostra o que os clientes perguntam e o chatbot não entende, e quando a conversa precisa ir para um atendente."],
+    "chatbot-insights-report": ["Relatório de conversas do chatbot", "Mostra o que os clientes perguntam e o chatbot não entende, e quando a conversa precisa ir para um atendente."],
+    "chatbot-insights-api": ["Painel do chatbot no Power BI", "Guarda as conversas do chatbot e entrega os indicadores para um painel no Power BI."],
+    "personal-finance-api": ["Controle de gastos pessoais", "Registra receitas e despesas por categoria e avisa quando o limite do mês é ultrapassado."],
+    "room-booking-api": ["Reserva de salas de reunião", "Agenda de salas que nunca deixa duas pessoas reservarem o mesmo horário, mesmo ao mesmo tempo."]
   };
-  function displayName(r) {
-    return DISPLAY_NAMES[String(r.name).toLowerCase()] || r.name;
+  function displayInfo(r) {
+    return DISPLAY[String(r.name).toLowerCase()] || [r.name, r.description || "Repositório no GitHub"];
   }
 
   function esc(s) {
@@ -407,14 +408,14 @@
     var demo = /^https?:\/\//i.test(r.homepage || "") ? '<a href="' + esc(r.homepage) + '">Demo ao vivo</a>' : "";
     return '<li class="project" data-open="false">' +
       '<button type="button" aria-expanded="false">' +
-        "<h3>" + esc(displayName(r)) + "</h3>" +
+        "<h3>" + esc(displayInfo(r)[0]) + "</h3>" +
         '<span class="plus" aria-hidden="true"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span>' +
-        '<span class="tagline">' + esc(r.description || "Repositório no GitHub") + "</span>" +
+        '<span class="tagline">' + esc(displayInfo(r)[1]) + "</span>" +
       "</button>" +
       '<div class="detail"><div><div class="inner">' +
         "<p>Atualizado em " + esc(when) + ".</p>" +
         '<div class="chips">' + chips + "</div>" +
-        '<div class="links"><a href="' + esc(r.html_url) + '">Código (' + esc(r.name) + ')</a>' + demo + "</div>" +
+        '<div class="links"><a href="' + esc(r.html_url) + '">Ver o código no GitHub</a>' + demo + "</div>" +
       "</div></div></div></li>";
   }
 
