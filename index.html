@@ -246,7 +246,7 @@
         <!-- Projeto fixo: o repositório do Vetrama é privado, então ele não vem da API do GitHub -->
         <li class="project pinned" data-open="false">
           <button type="button" aria-expanded="false">
-            <h3>Vetrama <span class="badge">Produto</span></h3>
+            <h3>Vetrama: da foto ao vetor <span class="badge">Produto</span></h3>
             <span class="plus" aria-hidden="true"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span>
             <span class="tagline">Portal que transforma a foto de uma marca em arte vetorial pronta para produção de capachos e Wind Banners.</span>
           </button>
@@ -379,6 +379,18 @@
   var GITHUB_USER = "ALEX-OLIVEIRA-git";
   var MAX_REPOS = 6;
 
+  // Nome de exibição de cada repositório (o nome técnico continua no link "Código").
+  // Repositório que não estiver aqui aparece com o próprio nome.
+  var DISPLAY_NAMES = {
+    "chatbot-insights": "Chatbot Insights: relatório de conversas",
+    "chatbot-insights-api": "Chatbot Insights: API e Power BI",
+    "personal-finance-api": "Finanças Pessoais: API em Java",
+    "room-booking-api": "Reserva de Salas: API em Java"
+  };
+  function displayName(r) {
+    return DISPLAY_NAMES[String(r.name).toLowerCase()] || r.name;
+  }
+
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -395,14 +407,14 @@
     var demo = /^https?:\/\//i.test(r.homepage || "") ? '<a href="' + esc(r.homepage) + '">Demo ao vivo</a>' : "";
     return '<li class="project" data-open="false">' +
       '<button type="button" aria-expanded="false">' +
-        "<h3>" + esc(r.name) + "</h3>" +
+        "<h3>" + esc(displayName(r)) + "</h3>" +
         '<span class="plus" aria-hidden="true"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span>' +
         '<span class="tagline">' + esc(r.description || "Repositório no GitHub") + "</span>" +
       "</button>" +
       '<div class="detail"><div><div class="inner">' +
         "<p>Atualizado em " + esc(when) + ".</p>" +
         '<div class="chips">' + chips + "</div>" +
-        '<div class="links"><a href="' + esc(r.html_url) + '">Código</a>' + demo + "</div>" +
+        '<div class="links"><a href="' + esc(r.html_url) + '">Código (' + esc(r.name) + ')</a>' + demo + "</div>" +
       "</div></div></div></li>";
   }
 
