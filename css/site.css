@@ -1,24 +1,27 @@
-/* Cores: cada tela tem um fundo cheio e um texto (--fg). O objeto 3D fica entre o fundo e o texto. */
+/* Cores: cada tela tem um fundo cheio e escuro com texto branco (--fg); os textos longos ficam no claro.
+   Contraste mínimo entre texto e fundo: 7 para 1. O objeto 3D fica entre o fundo e o texto. */
 :root {
-  --ink: #1B1430;
-  --lilac: #CDBBFF;
-  --sun: #FFCF24;
-  --sky: #A5DCFF;
-  --mint: #9FE8B4;
-  --coral: #FF7A59;
-  --fab: #1B1430;
+  --ink: #160F2B;
+  --pale: #E8E2F4;
+  --violet: #3D2B82;
+  --forest: #14543F;
+  --petrol: #0E4C6B;
+  --plum: #6E1F4F;
+  --brick: #86301F;
+  --sun: #F5B933;
+  --fab: #160F2B;
   --gutter: clamp(20px, 4vw, 64px);
 }
-.c-lilac { --bg: var(--lilac); --fg: var(--ink); }
-.c-sun { --bg: var(--sun); --fg: var(--ink); }
-.c-sky { --bg: var(--sky); --fg: var(--ink); }
-.c-mint { --bg: var(--mint); --fg: var(--ink); }
-.c-coral { --bg: var(--coral); --fg: var(--ink); }
-.c-white { --bg: #fff; --fg: var(--ink); }
+.c-violet { --bg: var(--violet); --fg: #fff; }
+.c-forest { --bg: var(--forest); --fg: #fff; }
+.c-petrol { --bg: var(--petrol); --fg: #fff; }
+.c-plum { --bg: var(--plum); --fg: #fff; }
+.c-brick { --bg: var(--brick); --fg: #fff; }
+.c-pale { --bg: var(--pale); --fg: var(--ink); }
 .c-ink { --bg: var(--ink); --fg: #fff; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--lilac); }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--violet); }
 body { font: 400 18px/1.55 Archivo, "Helvetica Neue", Arial, sans-serif; color: var(--ink); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
@@ -189,7 +192,7 @@ footer { margin-top: 56px; font-size: 16px; padding-right: 80px; }
 /* ---------- Chatbot ---------- */
 .fab { position: fixed; right: 20px; bottom: 20px; z-index: 6; width: 64px; height: 64px; border-radius: 50%; border: 3px solid #fff; background: var(--fab); color: #fff; display: grid; place-items: center; cursor: pointer; }
 .fab:hover { transform: scale(1.06); }
-.fab:focus-visible { outline-color: var(--ink); border-radius: 50%; }
+.fab:focus-visible { outline: 3px solid var(--ink); outline-offset: 0; box-shadow: 0 0 0 6px #fff; border-radius: 50%; }
 .fab svg { width: 32px; height: 32px; }
 .fab .i-close, .fab[aria-expanded="true"] .i-chat { display: none; }
 .fab[aria-expanded="true"] .i-close { display: block; }

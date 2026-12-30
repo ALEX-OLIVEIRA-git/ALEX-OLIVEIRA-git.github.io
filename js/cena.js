@@ -6,7 +6,7 @@ import {
   DynamicDrawUsage, RoundedBoxGeometry, RoomEnvironment
 } from "./three.min.js";
 
-const C = { ink: "#1B1430", white: "#FFFFFF", coral: "#FF4B2B", yellow: "#FFC400", blue: "#2B59FF", green: "#0B7A4B", lilac: "#A98BFF", sky: "#6CC4FF", grey: "#C9C3DA" };
+const C = { ink: "#160F2B", white: "#FFFFFF", coral: "#FF4B2B", yellow: "#FFC400", blue: "#2B59FF", green: "#0B7A4B", lilac: "#A98BFF", sky: "#6CC4FF", grey: "#C9C3DA" };
 
 // ---------- Desenhos ----------
 // put(x, y, z, cor) num espaço de blocos; o desenho é centralizado e ajustado ao tamanho do stage.
@@ -57,7 +57,7 @@ const SHAPES = {
     ".##.....@@.......##.",
     "..##....@@......##..",
     "...##..@@......##...",
-    "....##.@@.....##...."], 0, 3, { "#": C.coral, "@": C.ink }),
+    "....##.@@.....##...."], 0, 3, { "#": C.coral, "@": C.yellow }),
   camera: put => {
     box(put, 0, 15, 0, 9, 0, 4, C.ink);
     box(put, 0, 15, 7, 7, 0, 4, C.white);
@@ -143,7 +143,7 @@ function start() {
   sun.shadow.radius = 5;
   sun.shadow.bias = -0.002;
   scene.add(sun, sun.target);
-  const floor = new Mesh(new PlaneGeometry(1, 1), new ShadowMaterial({ opacity: 0.2, color: "#1B1430" }));
+  const floor = new Mesh(new PlaneGeometry(1, 1), new ShadowMaterial({ opacity: 0.3, color: "#160F2B" }));
   floor.receiveShadow = true;
   scene.add(floor);
 

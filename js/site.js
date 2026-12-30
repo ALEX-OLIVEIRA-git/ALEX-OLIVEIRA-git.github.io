@@ -17,7 +17,7 @@ if (YEAR) YEAR.textContent = new Date().getFullYear();
 // ---------- Projetos (os dados ficam em js/projetos.js) ----------
 (function () {
   var USER = "ALEX-OLIVEIRA-git", MAIL = "oliveira.alex.art@outlook.com";
-  var COLORS = ["c-sun", "c-sky", "c-coral", "c-mint"];
+  var COLORS = ["c-forest", "c-petrol", "c-plum", "c-brick", "c-violet"];
   var box = document.getElementById("projetos"), more = document.getElementById("mais"), list = document.getElementById("lista");
   var pending = [], known = [], stage = more && more.querySelector(".stage");
 

@@ -27,7 +27,7 @@
   main.append(head);
 
   // Partes do caso
-  var body = el("div", "case c-white"), bw = el("div", "wrap");
+  var body = el("div", "case c-pale"), bw = el("div", "wrap");
   if (p.imagem) { var img = S.picture(p, false); img.className = "shot"; bw.append(img); }
   p.caso.forEach(function (part) {
     var s = el("section"), c = el("div", "col");
