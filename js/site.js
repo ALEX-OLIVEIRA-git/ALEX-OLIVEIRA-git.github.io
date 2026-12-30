@@ -60,6 +60,7 @@ if (YEAR) YEAR.textContent = new Date().getFullYear();
 
   function feature(p, n) {
     var s = el("section", "project " + COLORS[n % COLORS.length]), w = el("div", "wrap"), t = el("div", "text"), v = el("div", "visual");
+    s.id = p.id;
     t.append(el("h2", "", p.titulo), el("p", "gain", p.frase));
     if (p.texto) t.append(el("p", "", p.texto));
     if (p.tecnologias) t.append(el("p", "tech", p.tecnologias));
@@ -77,6 +78,7 @@ if (YEAR) YEAR.textContent = new Date().getFullYear();
   function row(p) {
     var d = el("details"), s = el("summary"), h = el("span", "name", p.titulo), body = el("div", "body"), shape = p.objeto || "code";
     d.name = "mais"; // abrir um fecha o outro
+    if (p.id) d.id = p.id;
     s.append(h, el("span", "gain", p.frase));
     if (p.imagem) body.append(picture(p, true));
     if (p.texto) body.append(el("p", "", p.texto));

@@ -38,20 +38,25 @@
 </head>
 <body>
 <a class="skip" href="#projetos">Ir para os projetos</a>
+<!-- ===== NAVEGAÇÃO ===== os projetos entram sozinhos (js/menu.js) -->
+<nav id="menu" aria-label="Principal">
+  <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-itens"><span id="menu-aqui">Início</span><span class="word">Menu</span></button>
+  <div class="items" id="menu-itens">
+    <ul>
+      <li><a href="#top">Início</a></li>
+      <li class="group"><a href="#projetos">Projetos</a><ul id="menu-projetos"></ul></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#experiencia">Experiência</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
 <canvas id="cena" aria-hidden="true"></canvas>
 
 <main id="top">
 
   <!-- ===== ABERTURA ===== -->
   <div class="hero c-violet">
-    <header class="wrap">
-      <nav aria-label="Principal">
-        <a href="#projetos">Projetos</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#experiencia">Experiência</a>
-        <a href="#contato">Contato</a>
-      </nav>
-    </header>
     <h1 class="wrap"><span>Alex de</span> <span>Oliveira</span></h1>
     <div class="stage" data-shape="bubble" aria-hidden="true"></div>
     <div class="wrap intro">
@@ -184,6 +189,7 @@
 
 <script src="js/projetos.js"></script>
 <script src="js/site.js"></script>
+<script src="js/menu.js"></script>
 <script src="js/bot.js"></script>
 <script type="module" src="js/cena.js"></script>
 </body>

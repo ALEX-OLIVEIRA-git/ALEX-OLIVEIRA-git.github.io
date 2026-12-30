@@ -229,13 +229,14 @@ function start() {
     shown += (scrollY - shown) * (calm ? 1 : 0.16);
     mouse.x += (mouse.tx - mouse.x) * 0.07; mouse.y += (mouse.ty - mouse.y) * 0.07;
     const { i, t } = where(shown);
-    let A = sets[names[i]], B = sets[names[i + 1]], mix = t, birth = 1;
+    let A = sets[names[i]], B = sets[names[i + 1]], mix = t, birth = 1, loose = 1.1;
     if (!calm && i === 0 && t === 0) {
       // Abertura: os blocos chegam, formam a conversa e alternam com o código
       birth = clamp(time / 1.5, 0, 1);
       const c = Math.max(0, time - 3.2) % 9;
       const loop = time < 3.2 ? 0 : c < 1.6 ? c / 1.6 : c < 4.6 ? 1 : c < 6.2 ? 1 - (c - 4.6) / 1.6 : 0;
       B = sets.code; mix = loop;
+      loose = 0.3; // ao lado do nome os blocos se soltam pouco, para não passar por cima das letras
     }
     else {
       const w = swapping(i, now);
@@ -260,9 +261,9 @@ function start() {
         const p = A[n], q = B[n], w = wild[n];
         const k = ease(clamp((mix * 1.45 - w.d), 0, 1)), burst = Math.sin(k * Math.PI);
         const in_ = ease(clamp(birth * 1.45 - w.d, 0, 1)), out = 1 - in_;
-        const x = (p.x + (q.x - p.x) * k + w.x * burst * 1.1 + w.x * out * 5) * S;
-        const y = (p.y + (q.y - p.y) * k + w.y * burst * 1.1 + w.y * out * 5) * S;
-        const z = (p.z + (q.z - p.z) * k + w.z * burst * 0.9 + w.z * out * 2) * S;
+        const x = (p.x + (q.x - p.x) * k + w.x * burst * loose + w.x * out * 0.2) * S;
+        const y = (p.y + (q.y - p.y) * k + w.y * burst * loose + w.y * out * 0.2) * S;
+        const z = (p.z + (q.z - p.z) * k + w.z * burst * loose * 0.8 + w.z * out * 0.5) * S;
         const x1 = x * kY + z * sy, z1 = z * kY - x * sy, y1 = y * kX - z1 * sx, z2 = z1 * kX + y * sx;
         let X = cx + x1, Y = cy + float + y1, Z = z2 + S * 0.32;
         // o cursor empurra os blocos
