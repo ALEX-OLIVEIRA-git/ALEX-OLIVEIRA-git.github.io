@@ -49,9 +49,9 @@ h1, h2, h3, .motto, .mail { font-stretch: 125%; font-weight: 800; letter-spacing
 nav { display: flex; justify-content: flex-end; gap: 8px 32px; padding-top: 24px; }
 nav a { font-weight: 600; text-decoration: none; padding: 8px 0; }
 nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
-h1 { font-size: min(15.4vw, 250px, 33vh); line-height: 0.84; letter-spacing: -0.055em; margin-block: auto; padding-block: 28px; }
+h1 { font-size: min(12.4vw, 188px, 33vh); line-height: 0.84; letter-spacing: -0.055em; margin-block: auto; padding-block: 28px; }
 h1 span { display: block; margin-left: -0.05em; }
-.hero .stage { position: absolute; right: 4vw; top: 12%; width: min(33vw, 480px, 52vh); aspect-ratio: 1; }
+.hero .stage { position: absolute; right: max(4vw, (100vw - 1360px) / 2); top: 14%; width: min(32vw, 460px, 52vh); aspect-ratio: 1; }
 .intro { display: grid; gap: 20px 40px; padding-bottom: 44px; }
 .motto { font-size: clamp(30px, 3.6vw, 54px); }
 .intro p:not(.motto) { max-width: 52ch; margin-bottom: 22px; font-size: 19px; }
@@ -216,7 +216,7 @@ footer { margin-top: 56px; font-size: 16px; padding-right: 80px; }
 @media (max-width: 700px) {
   nav { justify-content: space-between; gap: 10px; padding-top: 14px; font-size: 16px; }
   h1 { font-size: 16.6vw; margin-block: 24px auto; padding: 0; }
-  .hero .stage { position: relative; right: auto; top: auto; width: min(74vw, 33vh); margin: -5vw auto 0; }
+  .hero .stage { position: relative; right: auto; top: auto; width: min(74vw, 33vh); margin: 20px auto 0; }
   .intro { padding: 12px 0 96px; }
   .fab { width: 58px; height: 58px; }
   .intro p:not(.motto) { font-size: 18px; }
