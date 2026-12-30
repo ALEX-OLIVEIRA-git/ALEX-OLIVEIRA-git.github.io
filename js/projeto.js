@@ -13,7 +13,12 @@
   }
 
   document.title = p.titulo + " | Alex de Oliveira";
-  addEventListener("hashchange", function () { location.reload(); });
+  S.current = p.id;
+  addEventListener("hashchange", function () { scrollTo({ top: 0, behavior: "instant" }); location.reload(); });
+  document.getElementById("pular").addEventListener("click", function (e) {
+    e.preventDefault(); // o # do endereço guarda o projeto, então só leva o foco
+    var h = main.querySelector("h1"); h.tabIndex = -1; h.focus();
+  });
 
   // Abertura
   var head = el("header", "case-head " + color(p)), hw = el("div", "wrap"), nav = el("nav");

@@ -25,6 +25,20 @@
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+<a class="skip" id="pular" href="#">Ir para o conteúdo</a>
+<!-- ===== NAVEGAÇÃO ===== os projetos entram sozinhos (js/menu.js) -->
+<nav id="menu" aria-label="Principal">
+  <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-itens"><span id="menu-aqui">Início</span><span class="word">Menu</span></button>
+  <div class="items" id="menu-itens">
+    <ul>
+      <li><a href="#top">Início</a></li>
+      <li class="group"><a href="#projetos">Projetos</a><ul id="menu-projetos"></ul></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#experiencia">Experiência</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
 <canvas id="cena" aria-hidden="true"></canvas>
 
 <!-- Uma página para todos os projetos: o conteúdo vem de js/projetos.js e quem monta é js/projeto.js -->
@@ -52,6 +66,7 @@
 <script src="js/projetos.js"></script>
 <script src="js/site.js"></script>
 <script src="js/projeto.js"></script>
+<script src="js/menu.js"></script>
 <script src="js/bot.js"></script>
 <script type="module" src="js/cena.js"></script>
 </body>

@@ -7,6 +7,7 @@
 //   oculto: true      guarda o projeto aqui sem mostrar no site
 //
 //   id, titulo, frase obrigatórios (id sem espaço nem acento: vira o endereço projeto.html#id)
+//   curto             nome curto para a barra de navegação
 //   imagem            de preferência na proporção 16:9 (1200 x 675), dentro da pasta img/
 //   objeto            desenho 3D: camera, page, bars, coin, calendar, robot, bubble, code ou envelope.
 //                     Sem objeto, usa "code".
@@ -23,6 +24,7 @@ var PROJETOS = [
     id: "vetrama",
     destaque: true,
     titulo: "Vetrama: da foto ao vetor",
+    curto: "Vetrama",
     frase: "Do celular do cliente à arte pronta para produzir: capachos e Wind Banners personalizados sem retrabalho.",
     texto: "O cliente fotografa a fachada, a placa ou o banner antigo e vê a arte da própria marca pronta, com letras nítidas e cores fiéis. Ele ajusta no navegador, aprova, e o fornecedor recebe tudo na medida certa.",
     tecnologias: "Python, Flask, OpenCV, Tesseract OCR, PostgreSQL e Docker",
@@ -58,6 +60,7 @@ var PROJETOS = [
     id: "relatorio",
     destaque: true,
     titulo: "Relatório de conversas do chatbot",
+    curto: "Relatório de conversas",
     frase: "Descubra onde o seu chatbot perde clientes e corrija primeiro o que mais pesa.",
     texto: "Envie o histórico de conversas e receba um relatório pronto para a reunião: as perguntas sem resposta, os momentos em que o cliente pediu um atendente e os assuntos em que o bot mais erra.",
     tecnologias: "Python",
@@ -99,6 +102,7 @@ var PROJETOS = [
     id: "chatbot",
     destaque: true,
     titulo: "O chatbot deste site",
+    curto: "Chatbot do site",
     frase: "Ele responde sobre o meu trabalho, mostra como entendeu cada frase e admite quando não sabe.",
     texto: "É o ícone de conversa no canto da tela. As respostas são escritas à mão, e tudo acontece no navegador: nada do que você digita é enviado ou guardado.",
     tecnologias: "JavaScript, desenho de conversa e classificação de texto",
@@ -138,6 +142,7 @@ var PROJETOS = [
     id: "salas",
     destaque: false,
     titulo: "Reserva de salas de reunião",
+    curto: "Reserva de salas",
     frase: "Fim das reuniões marcadas na mesma sala e no mesmo horário.",
     texto: "Veja a agenda do dia, escolha um horário livre e confirme. Cada horário tem um único dono, mesmo quando várias pessoas tentam reservar ao mesmo tempo.",
     tecnologias: "Java, Spring Boot, PostgreSQL, React e TypeScript",
@@ -175,6 +180,7 @@ var PROJETOS = [
     id: "gastos",
     destaque: false,
     titulo: "Controle de gastos pessoais",
+    curto: "Controle de gastos",
     frase: "Saiba para onde vai cada real e veja quando um limite está perto de estourar.",
     texto: "Registre receitas e despesas, defina um limite por categoria e veja o mês de relance. Cada pessoa tem o próprio login, e os dados de uma conta nunca aparecem para outra.",
     tecnologias: "Java, Spring Boot, PostgreSQL, Next.js e TypeScript",
@@ -209,6 +215,7 @@ var PROJETOS = [
     oculto: true, // volta ao site quando o painel estiver montado no Power BI, com imagem real
     destaque: false,
     titulo: "Painel do chatbot no Power BI",
+    curto: "Painel no Power BI",
     frase: "Acompanhe a qualidade do atendimento do seu chatbot em um só painel.",
     texto: "Quanto o bot entende, quantas conversas vão para um atendente e como está a satisfação, por canal e período.",
     tecnologias: "Python, FastAPI, SQL e Power BI",
