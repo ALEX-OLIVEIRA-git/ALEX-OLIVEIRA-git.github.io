@@ -13,42 +13,98 @@ document.getElementById("year").textContent = new Date().getFullYear();
   });
 })();
 
-// ---------- Links de código dos repositórios públicos ----------
-// Repositório novo com o tópico "portfolio" no GitHub entra depois dos projetos sem mexer no HTML.
+// ---------- Projetos (os dados ficam em js/projetos.js) ----------
 (function () {
-  var USER = "ALEX-OLIVEIRA-git", KEY = "repos:" + USER, cached = null;
+  var USER = "ALEX-OLIVEIRA-git", MAIL = "oliveira.alex.art@outlook.com";
+  var COLORS = ["c-sun", "c-sky", "c-coral", "c-mint"];
+  var box = document.getElementById("projetos"), more = document.getElementById("mais"), list = document.getElementById("lista");
+  var pending = [], known = [], stage = more.querySelector(".stage");
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+  function link(href, text) { var a = el("a", "", text); a.href = href; return a; }
+  function picture(p, lazy) {
+    var i = el("img");
+    if (lazy) i.loading = "lazy";
+    i.width = 1200; i.height = 675;
+    i.alt = p.descricaoDaImagem || ""; i.src = p.imagem;
+    return i;
+  }
+  function links(p) {
+    var d = el("div", "links");
+    (p.codigo || []).forEach(function (c) {
+      var a = el("a", "", c[0]);
+      a.hidden = true;
+      d.append(a);
+      pending.push({ a: a, names: c.slice(1) });
+      known = known.concat(c.slice(1));
+    });
+    if (p.contato) d.append(link("mailto:" + MAIL + "?subject=" + encodeURIComponent(p.titulo), p.contato));
+    return d;
+  }
+
+  function feature(p, n) {
+    var s = el("section", "project " + COLORS[n % COLORS.length]), w = el("div", "wrap"), t = el("div", "text"), v = el("div", "visual");
+    t.append(el("h2", "", p.titulo), el("p", "gain", p.frase));
+    if (p.texto) t.append(el("p", "", p.texto));
+    if (p.tecnologias) t.append(el("p", "tech", p.tecnologias));
+    t.append(links(p));
+    if (p.imagem) v.append(picture(p, n > 0)); else v.classList.add("bare");
+    var st = el("div", "stage");
+    st.dataset.shape = p.objeto || "code";
+    st.setAttribute("aria-hidden", "true");
+    v.append(st); w.append(t, v); s.append(w);
+    box.append(s);
+  }
+
+  // Os blocos da lista viram o objeto do projeto apontado ou aberto
+  function show(shape) { stage.dispatchEvent(new CustomEvent("objeto", { detail: shape })); }
+  function row(p) {
+    var d = el("details"), s = el("summary"), h = el("span", "name", p.titulo), body = el("div", "body"), shape = p.objeto || "code";
+    d.name = "mais"; // abrir um fecha o outro
+    s.append(h, el("span", "gain", p.frase));
+    if (p.imagem) body.append(picture(p, true));
+    if (p.texto) body.append(el("p", "", p.texto));
+    if (p.tecnologias) body.append(el("p", "tech", p.tecnologias));
+    body.append(links(p));
+    d.append(s, body);
+    d.addEventListener("toggle", function () { if (d.open) show(shape); });
+    s.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") show(shape); });
+    s.addEventListener("focus", function () { show(shape); });
+    if (!list.children.length) stage.dataset.shape = shape;
+    list.append(d);
+    more.hidden = false;
+  }
+
+  PROJETOS.filter(function (p) { return p.destaque; }).forEach(feature);
+  PROJETOS.filter(function (p) { return !p.destaque; }).forEach(row);
+
+  // ---------- GitHub: mostra os botões de código do que já é público ----------
+  var KEY = "repos:" + USER, cached = null;
   try { cached = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
   var req = cached ? Promise.resolve(cached) :
     fetch("https://api.github.com/users/" + USER + "/repos?per_page=100")
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) { try { sessionStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} return d; });
-
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    n.textContent = text || "";
-    return n;
-  }
-  function link(href, text) { var a = el("a", "", text); a.href = href; return a; }
-
   req.then(function (repos) {
-    var byName = {}, known = ["chatbot-conversation-report", "chatbot-insights", "vetrama"];
+    var byName = {};
     repos.forEach(function (r) { byName[r.name.toLowerCase()] = r; });
-    document.querySelectorAll("a[data-repo]").forEach(function (a) {
-      var names = a.getAttribute("data-repo").split(" ");
-      known = known.concat(names);
-      var r = byName[names[0]] || byName[names[1]];
+    pending.forEach(function (x) {
+      var r = x.names.map(function (n) { return byName[n.toLowerCase()]; }).filter(Boolean)[0];
       if (!r) return;
-      a.href = r.html_url; a.hidden = false;
-      if (/^https?:/i.test(r.homepage || "")) a.parentNode.prepend(link(r.homepage, "Testar agora"));
+      x.a.href = r.html_url; x.a.hidden = false;
+      if (/^https?:/i.test(r.homepage || "")) x.a.parentNode.prepend(link(r.homepage, "Testar agora"));
     });
     repos.forEach(function (r) {
       if ((r.topics || []).indexOf("portfolio") < 0 || known.indexOf(r.name.toLowerCase()) > -1) return;
-      var s = el("section", "c-white project"), t = el("div", "text wrap"), l = el("div", "links");
+      row({ titulo: r.name, frase: r.description || "" });
+      var l = list.lastChild.querySelector(".links");
       l.append(link(r.html_url, "Ver o código"));
-      t.append(el("h2", "", r.name), el("p", "gain", r.description), l);
-      s.append(t);
-      document.getElementById("mais").append(s);
+      if (/^https?:/i.test(r.homepage || "")) l.prepend(link(r.homepage, "Testar agora"));
     });
-  }).catch(function () { /* sem GitHub, a página continua completa */ });
+  }).catch(function () { /* sem GitHub, os projetos continuam na página, só sem os botões de código */ });
 })();

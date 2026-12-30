@@ -148,9 +148,11 @@ function start() {
   scene.add(floor);
 
   // Cada desenho vira uma lista de N posições, com a mesma quantidade de blocos
-  const names = stages.map(s => s.dataset.shape);
+  const valid = n => (SHAPES[n] ? n : "code");
+  const names = stages.map(s => valid(s.dataset.shape));
   const built = {};
-  [...new Set([...names, "code"])].forEach(n => { built[n] = shape(SHAPES[n]); });
+  // Todos os desenhos ficam prontos, porque a lista "Mais projetos" troca de objeto a qualquer momento
+  for (const n in SHAPES) built[n] = shape(SHAPES[n]);
   const N = Math.max(...Object.values(built).map(c => c.length));
   let seed = 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -177,7 +179,11 @@ function start() {
     camera.aspect = W / H;
     camera.position.z = H / 2 / Math.tan(FOV * Math.PI / 360); // 1 unidade = 1 pixel em z = 0
     camera.updateProjectionMatrix();
-    rects = stages.map(s => { const r = s.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + scrollY + r.height / 2, w: r.width }; });
+    rects = stages.map(s => { const r = s.getBoundingClientRect(); 
+      // Dentro de .pin o objeto acompanha a rolagem entre o começo e o fim da coluna
+      const c = s.closest(".pin")?.getBoundingClientRect() || r, half = r.height / 2;
+      return { x: r.left + r.width / 2, y0: c.top + scrollY + half, y1: Math.max(c.top + half, c.bottom - half) + scrollY, w: r.width };
+    });
     wake();
   }
 
@@ -187,15 +193,36 @@ function start() {
   const t0 = performance.now();
   let shown = scrollY, last = "", sleeping = false;
 
+  // Troca de objeto pedida pela lista "Mais projetos"
+  const swaps = stages.map(() => null);
+  stages.forEach((s, k) => s.addEventListener("objeto", e => {
+    const to = valid(e.detail), w = swaps[k];
+    if (to === (w ? w.to : names[k])) return;
+    const now = performance.now();
+    if (w && now - w.t < 900) { w.next = to; return; } // termina a troca atual antes da próxima
+    swaps[k] = { from: names[k], to, t: now };
+    wake();
+  }));
+  function swapping(k, now) {
+    const w = swaps[k];
+    if (!w) return null;
+    const m = still.matches ? 1 : (now - w.t) / 900;
+    if (m < 1) return { from: w.from, to: w.to, m };
+    names[k] = w.to;
+    swaps[k] = w.next && w.next !== w.to ? { from: w.to, to: w.next, t: now } : null;
+    return null;
+  }
+
   // Em que desenho estamos? O foco de um stage é a rolagem que o deixa no centro da tela.
   function where(y) {
     const max = document.documentElement.scrollHeight - H;
-    const focus = rects.map(r => clamp(r.y - H / 2, 0, max));
+    const from = rects.map(r => clamp(r.y0 - H / 2, 0, max)), to = rects.map(r => clamp(r.y1 - H / 2, 0, max));
     let i = 0;
-    while (i < focus.length - 2 && y > focus[i + 1]) i++;
-    const t = clamp((y - focus[i]) / Math.max(1, focus[i + 1] - focus[i]), 0, 1);
+    while (i < rects.length - 2 && y > from[i + 1]) i++;
+    const t = clamp((y - to[i]) / Math.max(1, from[i + 1] - to[i]), 0, 1);
     return { i, t: clamp((t - 0.28) / 0.44, 0, 1) };
   }
+  const place = r => clamp(scrollY + H / 2, r.y0, r.y1);
 
   function frame(now) {
     const time = (now - t0) / 1000, calm = still.matches;
@@ -210,14 +237,19 @@ function start() {
       const loop = time < 3.2 ? 0 : c < 1.6 ? c / 1.6 : c < 4.6 ? 1 : c < 6.2 ? 1 - (c - 4.6) / 1.6 : 0;
       B = sets.code; mix = loop;
     }
+    else {
+      const w = swapping(i, now);
+      if (w && t === 0) { A = sets[w.from]; B = sets[w.to]; mix = w.m; }
+      else { A = sets[names[i]]; B = sets[names[i + 1]]; }
+    }
     // Objetos muito distantes não atravessam o texto: um some rolando e o próximo já espera no lugar
-    const a = rects[i], b = rects[i + 1], far = b.y - a.y > H * 1.7;
-    if (far) mix = t < 0.5 ? 0 : 1;
-    const e = far ? mix : ease(t), size = a.w + (b.w - a.w) * e;
+    const a = rects[i], b = rects[i + 1], far = b.y0 - a.y1 > H * 1.7;
+    if (far && t > 0) mix = t < 0.5 ? 0 : 1;
+    const e = far ? (t < 0.5 ? 0 : 1) : ease(t), size = a.w + (b.w - a.w) * e;
     const cx = a.x + (b.x - a.x) * e - W / 2;
-    const cy = H / 2 - (a.y + (b.y - a.y) * e - scrollY);
+    const cy = H / 2 - (place(a) + (place(b) - place(a)) * e - scrollY);
     const float = calm ? 0 : Math.sin(time * 0.9) * size * 0.018;
-    const key = [calm, i, t, size, cx, cy].join();
+    const key = [calm, i, t, size, cx, cy, names[i]].join();
     const off = Math.abs(cy) > H / 2 + size * 1.2;
     if (!(calm && key === last) && !(off && last === "off")) {
       last = off ? "off" : key;
@@ -251,7 +283,7 @@ function start() {
       floor.position.set(cx, cy, -size * 0.12); floor.scale.setScalar(size * 4);
       renderer.render(scene, camera);
     }
-    if (calm || document.hidden) sleeping = true; else requestAnimationFrame(frame);
+    if ((calm && !swaps.some(Boolean)) || document.hidden) sleeping = true; else requestAnimationFrame(frame);
   }
   function wake() { if (sleeping) { sleeping = false; requestAnimationFrame(frame); } }
 

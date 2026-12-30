@@ -75,7 +75,35 @@ h1 span { display: block; margin-left: -0.05em; }
   .visual { order: -1; margin-top: 84px; }
   .visual .stage { width: 46%; right: 0; top: -36%; }
 }
-#mais section { padding-block: 72px; }
+.visual img { height: auto; }
+.visual.bare { min-height: 340px; }
+.visual.bare .stage { inset: 0; margin: auto; width: 340px; }
+
+/* ---------- Mais projetos ---------- */
+.more .wrap { display: grid; padding-block: clamp(80px, 11vw, 150px); }
+.more h2 { font-size: clamp(42px, 6.4vw, 96px); margin-bottom: clamp(32px, 4vw, 56px); }
+.more .list { position: relative; z-index: 2; min-width: 0; }
+.more .pin { grid-row: 1; margin-bottom: 24px; }
+.more .stage { width: min(52vw, 260px); aspect-ratio: 1; margin-inline: auto; }
+.more details { border-top: 2px solid rgba(255,255,255,.28); }
+.more details:last-child { border-bottom: 2px solid rgba(255,255,255,.28); }
+.more summary { list-style: none; cursor: pointer; padding: 22px 48px 22px 0; position: relative; }
+.more summary::before, .more summary::after { content: ""; position: absolute; right: 4px; top: 40px; width: 22px; height: 4px; background: currentColor; }
+.more summary::after { transform: rotate(90deg); transition: transform .2s; }
+.more [open] summary::after { transform: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more .name { display: block; font-size: clamp(24px, 2.7vw, 40px); font-stretch: 125%; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; text-wrap: balance; }
+.more .gain { display: block; margin-top: 8px; max-width: 56ch; }
+.more summary:hover .name, .more [open] .name { color: var(--sun); }
+.more .body { padding: 6px 0 34px; }
+.more .body img { width: 100%; max-width: 640px; border-radius: 12px; margin-bottom: 22px; }
+.more .body p { max-width: 56ch; }
+.more .tech { font-size: 16px; font-weight: 600; margin: 16px 0 22px; }
+@media (min-width: 960px) {
+  .more .wrap { grid-template-columns: 1.5fr 1fr; gap: 72px; }
+  .more .pin { grid-row: auto; margin: 0; }
+  .more .stage { position: sticky; width: min(100%, 400px); top: calc(50vh - min(14vw, 200px)); }
+}
 
 /* ---------- Sobre e experiência ---------- */
 .about .wrap { padding-block: clamp(80px, 11vw, 150px) 60px; }

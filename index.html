@@ -67,91 +67,19 @@
   </div>
 
   <!-- ===== PROJETOS =====
-       Uma tela por projeto. data-shape escolhe o objeto 3D (js/cena.js).
-       Links com data-repo aparecem sozinhos quando o repositório fica público no GitHub
-       (nome novo primeiro, nome antigo depois). -->
-
-  <section class="project c-sun" id="projetos">
+       A lista fica em js/projetos.js: é lá que se adiciona ou muda um projeto. -->
+  <div id="projetos">
+    <noscript><p class="wrap">Ative o JavaScript para ver os projetos ou acesse <a href="https://github.com/ALEX-OLIVEIRA-git">o GitHub</a>.</p></noscript>
+  </div>
+  <section class="more c-ink" id="mais" hidden>
     <div class="wrap">
-      <div class="text">
-        <h2>Vetrama: da foto ao vetor</h2>
-        <p class="gain">Do celular do cliente à arte pronta para produzir: capachos e Wind Banners personalizados sem retrabalho.</p>
-        <p>O cliente fotografa a fachada, a placa ou o banner antigo e vê a arte da própria marca pronta, com letras nítidas e cores fiéis. Ele ajusta no navegador, aprova, e o fornecedor recebe tudo na medida certa.</p>
-        <p class="tech">Python, Flask, OpenCV, Tesseract OCR, PostgreSQL e Docker</p>
-        <div class="links"><a href="mailto:oliveira.alex.art@outlook.com?subject=Vetrama">Pedir uma demonstração</a></div>
+      <div class="list">
+        <h2>Mais projetos</h2>
+        <div id="lista"></div>
       </div>
-      <div class="visual">
-        <img src="img/vetrama.webp" width="1280" height="750" alt="Página inicial do Vetrama: a foto de uma placa com o texto SUA MARCA vira um vetor reto e limpo.">
-        <div class="stage" data-shape="camera" aria-hidden="true"></div>
-      </div>
+      <div class="pin"><div class="stage" data-shape="code" aria-hidden="true"></div></div>
     </div>
   </section>
-
-  <section class="project c-sky" id="relatorio">
-    <div class="wrap">
-      <div class="text">
-        <h2>Relatório de conversas do chatbot</h2>
-        <p class="gain">Descubra onde o seu chatbot perde clientes e corrija primeiro o que mais pesa.</p>
-        <p>Envie o histórico de conversas e receba um relatório pronto para a reunião: as perguntas sem resposta, os momentos em que o cliente pediu um atendente e os assuntos em que o bot mais erra.</p>
-        <p class="tech">Python</p>
-        <div class="links"><a href="https://github.com/ALEX-OLIVEIRA-git/chatbot-conversation-report">Ver o código</a></div>
-      </div>
-      <div class="visual">
-        <img src="img/relatorio-chatbot.webp" width="1000" height="562" loading="lazy" alt="Relatório com total de conversas, satisfação e a lista de mensagens que o chatbot mais deixou de entender.">
-        <div class="stage" data-shape="page" aria-hidden="true"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="project c-ink" id="painel">
-    <div class="wrap">
-      <div class="text">
-        <h2>Painel do chatbot no Power BI</h2>
-        <p class="gain">Acompanhe a qualidade do atendimento do seu chatbot em um só painel.</p>
-        <p>Quanto o bot entende, quantas conversas vão para um atendente e como está a satisfação, por canal e período. O painel está em construção, e a imagem é uma prévia do layout.</p>
-        <p class="tech">Python, FastAPI, SQL e Power BI</p>
-        <div class="links"><a data-repo="chatbot-powerbi-dashboard chatbot-insights-api" hidden>Ver o código</a></div>
-      </div>
-      <div class="visual">
-        <img src="img/painel-chatbot.webp" width="1200" height="675" loading="lazy" alt="Prévia do painel com cinco indicadores, conversas por dia e conversas por canal.">
-        <div class="stage" data-shape="bars" aria-hidden="true"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="project c-mint" id="gastos">
-    <div class="wrap">
-      <div class="text">
-        <h2>Controle de gastos pessoais</h2>
-        <p class="gain">Saiba para onde vai cada real e veja quando um limite está perto de estourar.</p>
-        <p>Registre receitas e despesas, defina um limite por categoria e veja o mês de relance. Cada pessoa tem o próprio login, e os dados de uma conta nunca aparecem para outra.</p>
-        <p class="tech">Java, Spring Boot, PostgreSQL, Next.js e TypeScript</p>
-        <div class="links"><a data-repo="expense-tracker-web personal-finance-web" hidden>Código das telas</a><a data-repo="expense-tracker personal-finance-api" hidden>Código do servidor</a></div>
-      </div>
-      <div class="visual">
-        <img src="img/controle-gastos.webp" width="1200" height="675" loading="lazy" alt="Painel de gastos com receitas, despesas, saldo e gráficos por mês e por categoria.">
-        <div class="stage" data-shape="coin" aria-hidden="true"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="project c-coral" id="salas">
-    <div class="wrap">
-      <div class="text">
-        <h2>Reserva de salas de reunião</h2>
-        <p class="gain">Fim das reuniões marcadas na mesma sala e no mesmo horário.</p>
-        <p>Veja a agenda do dia, escolha um horário livre e confirme. Cada horário tem um único dono, mesmo quando várias pessoas tentam reservar ao mesmo tempo.</p>
-        <p class="tech">Java, Spring Boot, PostgreSQL, React e TypeScript</p>
-        <div class="links"><a data-repo="meeting-room-booking-web room-booking-web" hidden>Código das telas</a><a data-repo="meeting-room-booking room-booking-api" hidden>Código do servidor</a></div>
-      </div>
-      <div class="visual">
-        <img src="img/reserva-salas.webp" width="1200" height="675" loading="lazy" alt="Agenda do dia com três salas de reunião, horários livres, ocupados e reservas da pessoa.">
-        <div class="stage" data-shape="calendar" aria-hidden="true"></div>
-      </div>
-    </div>
-  </section>
-
-  <div id="mais"></div>
 
   <!-- ===== SOBRE ===== -->
   <section class="about c-white" id="sobre">
@@ -254,6 +182,7 @@
   <svg class="i-close" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 9l14 14M23 9L9 23" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/></svg>
 </button>
 
+<script src="js/projetos.js"></script>
 <script src="js/site.js"></script>
 <script src="js/bot.js"></script>
 <script type="module" src="js/cena.js"></script>
