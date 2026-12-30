@@ -8,19 +8,21 @@
     { name: "saudação", ex: ["oi", "oii", "oie", "olá", "bom dia", "boa tarde", "boa noite", "oi tudo bem", "e aí", "hello"],
       say: "Oi! Pode perguntar sobre os projetos, a experiência ou o contato do Alex." },
     { name: "projetos", ex: ["quais são os seus projetos", "me mostra os projetos", "o que você já fez", "o que ele já construiu", "ver portfólio", "trabalhos realizados", "que sistemas você criou"],
-      say: 'São cinco: o Vetrama, um relatório e um painel para chatbots, um controle de gastos e uma reserva de salas. <a href="#projetos">Ver os projetos</a>' },
+      say: 'São cinco: o Vetrama, um relatório para chatbots, este chatbot, uma reserva de salas e um controle de gastos. <a href="index.html#projetos">Ver os projetos</a>' },
     { name: "Vetrama", ex: ["o que é o vetrama", "me fala do vetrama", "como funciona o vetrama", "projeto de capachos", "transformar foto em vetor", "wind banner personalizado"],
-      say: 'O Vetrama transforma a foto de uma placa ou fachada em arte pronta para produzir capachos e Wind Banners. <a href="#projetos">Ver o Vetrama</a>' },
+      say: 'O Vetrama transforma a foto de uma placa ou fachada em arte pronta para produzir capachos e Wind Banners. <a href="projeto.html#vetrama">Ver como foi feito</a>' },
     { name: "controle de gastos", ex: ["controle de gastos", "projeto de finanças pessoais", "sistema de despesas e receitas", "orçamento do mês"],
-      say: 'É um sistema com login em que cada pessoa registra receitas e despesas e acompanha um limite por categoria. O servidor é em Java e as telas em Next.js. <a href="#projetos">Ver o projeto</a>' },
+      say: 'É um sistema com login em que cada pessoa registra receitas e despesas e acompanha um limite por categoria. <a href="projeto.html#gastos">Ver como foi feito</a>' },
+    { name: "relatório de conversas", ex: ["relatório de conversas", "relatório do chatbot", "análise de conversas", "perguntas sem resposta do bot"],
+      say: 'É um relatório que lê o histórico de um chatbot e mostra o que ele mais deixou de entender, em ordem de importância. <a href="projeto.html#relatorio">Ver como foi feito</a>' },
     { name: "reserva de salas", ex: ["reserva de salas", "agenda de reunião", "sistema de reservar sala de reunião"],
-      say: 'É uma agenda de salas que não deixa duas pessoas ficarem com o mesmo horário, nem quando clicam juntas. <a href="#projetos">Ver o projeto</a>' },
+      say: 'É uma agenda de salas que não deixa duas pessoas ficarem com o mesmo horário, nem quando clicam juntas. <a href="projeto.html#salas">Ver como foi feito</a>' },
     { name: "experiência", ex: ["qual a sua experiência", "onde você trabalha", "onde ele trabalhou", "com o que você trabalha hoje", "qual é o seu cargo", "há quanto tempo trabalha com chatbots", "experiência profissional", "em que empresa"],
-      say: 'O Alex é analista de chatbots na Edenred desde 2022. Antes, foi estagiário técnico na Getnet, de 2018 a 2020. <a href="#experiencia">Ver a experiência</a>' },
+      say: 'O Alex é analista de chatbots na Edenred desde 2022. Antes, foi estagiário técnico na Getnet, de 2018 a 2020. <a href="index.html#experiencia">Ver a experiência</a>' },
     { name: "chatbots", ex: ["o que faz um analista de chatbots", "como você melhora um chatbot", "sabe treinar chatbot", "conhece watson assistant", "trabalha com inteligência artificial", "trabalha com ia", "o que é curadoria de conversas"],
       say: "Ele desenha os caminhos da conversa, ensina o bot com exemplos de frases e lê o que ficou sem resposta para corrigir. No trabalho, usa o IBM Watson Assistant." },
     { name: "tecnologias", ex: ["quais tecnologias você usa", "que linguagens você sabe", "sabe programar em java", "sabe python", "conhece power bi", "quais ferramentas domina", "sabe sql e banco de dados", "qual a sua stack", "usa react"],
-      say: 'Java e Python nos projetos, IBM Watson Assistant nos chatbots e Power BI, Tableau, Looker e Excel nos dados. <a href="#sobre">Ver mais</a>' },
+      say: 'Java e Python nos projetos, IBM Watson Assistant nos chatbots e Power BI, Tableau, Looker e Excel nos dados. <a href="index.html#sobre">Ver mais</a>' },
     { name: "formação", ex: ["o que você estuda", "qual a sua formação", "faz faculdade de quê", "em que universidade estuda", "qual curso você faz", "já se formou"],
       say: "Ele estuda Análise e Desenvolvimento de Sistemas na Unisinos desde 2025 e tem curso técnico em informática." },
     { name: "currículo", ex: ["quero o currículo", "baixar currículo", "tem cv em pdf", "me manda o cv"],
@@ -30,11 +32,11 @@
     { name: "proposta de trabalho", ex: ["tenho uma vaga", "está disponível para trabalhar", "quero te contratar", "quero contratar", "faz freelance", "quanto custa um projeto", "aceita propostas", "qual a pretensão salarial"],
       say: "Isso é melhor tratar direto com ele. Escreva para " + MAIL + "." },
     { name: "quem é o Alex", ex: ["quem é você", "quem é o alex", "qual o seu nome", "me fala sobre você", "fale sobre o alex", "se apresente"],
-      say: 'O Alex trabalha com chatbots e IA conversacional, estuda desenvolvimento e junta as duas coisas nos projetos. <a href="#sobre">Ler mais</a>' },
+      say: 'O Alex trabalha com chatbots e IA conversacional, estuda desenvolvimento e junta as duas coisas nos projetos. <a href="index.html#sobre">Ler mais</a>' },
     { name: "localização", ex: ["onde você mora", "de onde você é", "em que cidade", "qual estado"],
       say: "Ele é de Campo Bom, no Rio Grande do Sul." },
     { name: "como o bot funciona", ex: ["como você funciona", "você é um robô", "como esse chatbot foi feito", "você é uma ia", "usa chatgpt"],
-      say: "Eu comparo a sua frase com exemplos de cada assunto e respondo pelo mais parecido. Não uso IA generativa: as respostas foram escritas antes, e nada do que você digita sai do navegador." },
+      say: 'Eu comparo a sua frase com exemplos de cada assunto e respondo pelo mais parecido. Não uso IA generativa, e nada do que você digita sai do navegador. <a href="projeto.html#chatbot">Ver como fui feito</a>' },
     { name: "agradecimento", ex: ["obrigado", "obrigada", "valeu", "muito bom", "legal gostei", "tchau", "até mais"],
       say: "Eu que agradeço a visita!" }
   ];
@@ -75,6 +77,7 @@
   function add(cls, text, html) {
     var p = document.createElement("p");
     p.className = cls;
+    if (html && document.getElementById("projetos")) text = text.replace(/index\.html#/g, "#"); // já estamos na página inicial
     if (html) p.innerHTML = text; else p.textContent = text; // html só para as respostas escritas acima
     log.append(p);
     log.scrollTop = log.scrollHeight;
@@ -86,7 +89,7 @@
     add("msg me", text);
     add("read", ok ? "Entendi como: " + r.t.name + " (" + Math.round(r.score * 100) + "% de semelhança)"
                    : "Não reconheci (" + Math.round(r.score * 100) + "% de semelhança com o que eu conheço)");
-    add("msg bot", ok ? r.t.say : "Essa eu ainda não sei responder. Em um chatbot de verdade, a sua frase iria para a lista de revisão, e é assim que o Alex descobre o que falta ensinar. Se quiser, pergunte direto a ele: " + MAIL, true);
+    add("msg bot", ok ? r.t.say : "Essa eu ainda não sei responder. No chatbot de uma empresa, a sua frase iria para a lista de revisão, e é assim que o Alex descobre o que falta ensinar. Se quiser, pergunte direto a ele: " + MAIL, true);
   }
   ["Quais são os projetos?", "Onde você trabalha?", "Como entro em contato?"].forEach(function (t) {
     var b = document.createElement("button");
@@ -112,9 +115,10 @@
   }
   fab.hidden = false;
   fab.addEventListener("click", function () { toggle(chat.hidden); });
+  document.addEventListener("abrir-chat", function () { if (chat.hidden) toggle(true); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !chat.hidden) toggle(false); });
   log.addEventListener("click", function (e) {
-    var a = e.target.closest('a[href^="#"]');
-    if (a && innerWidth < 700) toggle(false);
+    var a = e.target.closest("a");
+    if (a && a.pathname === location.pathname && innerWidth < 700) toggle(false);
   });
 })();
