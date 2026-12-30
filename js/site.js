@@ -1,9 +1,10 @@
-document.getElementById("year").textContent = new Date().getFullYear();
+var YEAR = document.getElementById("year");
+if (YEAR) YEAR.textContent = new Date().getFullYear();
 
 // ---------- Copiar e-mail ----------
 (function () {
   var b = document.getElementById("copy");
-  if (!navigator.clipboard) return;
+  if (!b || !navigator.clipboard) return;
   b.hidden = false;
   b.addEventListener("click", function () {
     navigator.clipboard.writeText("oliveira.alex.art@outlook.com").then(function () {
@@ -18,7 +19,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
   var USER = "ALEX-OLIVEIRA-git", MAIL = "oliveira.alex.art@outlook.com";
   var COLORS = ["c-sun", "c-sky", "c-coral", "c-mint"];
   var box = document.getElementById("projetos"), more = document.getElementById("mais"), list = document.getElementById("lista");
-  var pending = [], known = [], stage = more.querySelector(".stage");
+  var pending = [], known = [], stage = more && more.querySelector(".stage");
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -34,16 +35,26 @@ document.getElementById("year").textContent = new Date().getFullYear();
     i.alt = p.descricaoDaImagem || ""; i.src = p.imagem;
     return i;
   }
-  function links(p) {
+  function links(p, onCasePage) {
     var d = el("div", "links");
+    if (p.demo) d.append(link(p.demo, "Testar agora"));
+    if (p.chat) {
+      var talk = el("button", "", p.chat);
+      talk.type = "button";
+      talk.addEventListener("click", function () { document.dispatchEvent(new Event("abrir-chat")); });
+      d.append(talk);
+    }
+    if (p.caso && !onCasePage) d.append(link("projeto.html#" + p.id, "Ver como foi feito"));
     (p.codigo || []).forEach(function (c) {
       var a = el("a", "", c[0]);
       a.hidden = true;
+      a.className = "ghost";
       d.append(a);
       pending.push({ a: a, names: c.slice(1) });
       known = known.concat(c.slice(1));
     });
     if (p.contato) d.append(link("mailto:" + MAIL + "?subject=" + encodeURIComponent(p.titulo), p.contato));
+    if (p.contato) d.lastChild.className = "ghost";
     return d;
   }
 
@@ -80,8 +91,14 @@ document.getElementById("year").textContent = new Date().getFullYear();
     more.hidden = false;
   }
 
-  PROJETOS.filter(function (p) { return p.destaque; }).forEach(feature);
-  PROJETOS.filter(function (p) { return !p.destaque; }).forEach(row);
+  var visible = PROJETOS.filter(function (p) { return !p.oculto; });
+  // Usado pela página de cada projeto (js/projeto.js)
+  window.SITE = { el: el, link: link, links: links, picture: picture, projects: visible, colors: COLORS };
+  if (box) {
+    visible.filter(function (p) { return p.destaque; }).forEach(feature);
+    visible.filter(function (p) { return !p.destaque; }).forEach(row);
+  }
+  PROJETOS.forEach(function (p) { (p.codigo || []).forEach(function (c) { known = known.concat(c.slice(1)); }); });
 
   // ---------- GitHub: mostra os botões de código do que já é público ----------
   var KEY = "repos:" + USER, cached = null;
@@ -97,9 +114,8 @@ document.getElementById("year").textContent = new Date().getFullYear();
       var r = x.names.map(function (n) { return byName[n.toLowerCase()]; }).filter(Boolean)[0];
       if (!r) return;
       x.a.href = r.html_url; x.a.hidden = false;
-      if (/^https?:/i.test(r.homepage || "")) x.a.parentNode.prepend(link(r.homepage, "Testar agora"));
     });
-    repos.forEach(function (r) {
+    if (box) repos.forEach(function (r) {
       if ((r.topics || []).indexOf("portfolio") < 0 || known.indexOf(r.name.toLowerCase()) > -1) return;
       row({ titulo: r.name, frase: r.description || "" });
       var l = list.lastChild.querySelector(".links");
