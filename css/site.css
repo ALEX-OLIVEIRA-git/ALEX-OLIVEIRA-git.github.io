@@ -228,22 +228,53 @@ footer { margin-top: 56px; font-size: 16px; padding-right: 80px; }
 .fab svg { width: 32px; height: 32px; }
 .fab .i-close, .fab[aria-expanded="true"] .i-chat { display: none; }
 .fab[aria-expanded="true"] .i-close { display: block; }
-.chat { position: fixed; right: 20px; bottom: 98px; z-index: 5; width: min(390px, calc(100vw - 40px)); max-height: min(620px, calc(100vh - 118px)); max-height: min(620px, calc(100dvh - 118px)); display: flex; flex-direction: column; background: #fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 22px 22px 4px 22px; overflow: hidden; transform-origin: 100% 100%; animation: pop .22s ease-out; }
+.chat { position: fixed; right: 20px; bottom: 98px; z-index: 8; width: min(430px, calc(100vw - 40px)); height: min(680px, calc(100vh - 118px)); height: min(680px, calc(100dvh - 118px)); display: flex; flex-direction: column; background: #fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 22px 22px 4px 22px; overflow: hidden; transform-origin: 100% 100%; animation: pop .22s ease-out; }
 @keyframes pop { from { transform: scale(.85); opacity: 0; } }
-.chat h2 { font-size: 21px; letter-spacing: -0.02em; padding: 16px 18px 0; background: var(--sun); }
-.chat .note { font-size: 14px; line-height: 1.4; padding: 6px 18px 14px; background: var(--sun); }
-.log { flex: 1 1 280px; min-height: 90px; overflow-y: auto; overscroll-behavior: contain; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
-.msg { max-width: 88%; padding: 10px 14px; font-size: 16px; line-height: 1.42; overflow-wrap: anywhere; }
+.chat header { display: flex; align-items: flex-start; gap: 4px; padding: 14px 10px 14px 18px; background: var(--sun); }
+.chat header div { flex: 1; min-width: 0; }
+.chat header button { flex: none; width: 44px; height: 44px; margin-top: -4px; display: grid; place-items: center; border: 0; border-radius: 12px; background: none; color: var(--ink); cursor: pointer; }
+.chat header button:hover { background: rgba(22,15,43,.12); }
+.chat header button:focus-visible { outline-offset: -3px; }
+.chat header svg { width: 24px; height: 24px; }
+.chat h2 { font-size: 21px; letter-spacing: -0.02em; }
+.chat .note { font-size: 14px; line-height: 1.4; margin-top: 6px; }
+.log { position: relative; flex: 1; min-height: 90px; overflow-y: auto; overscroll-behavior: contain; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.log:focus-visible { outline-offset: -4px; }
+.log > * { flex: none; }
+.msg { max-width: 90%; padding: 10px 14px; font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
 .msg.bot { align-self: flex-start; background: #EEE8FF; border-radius: 16px 16px 16px 3px; }
-.msg.me { align-self: flex-end; background: var(--ink); color: #fff; border-radius: 16px 16px 3px 16px; }
+.msg.me { align-self: flex-end; background: var(--violet); color: #fff; border-radius: 16px 16px 3px 16px; }
 .msg a { font-weight: 600; }
-.read { align-self: flex-end; max-width: 88%; margin-top: -4px; font-size: 13px; line-height: 1.35; text-align: right; color: #5C5472; }
-.asks { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 12px; }
-.asks button { font: 500 14px/1.2 Archivo, Arial, sans-serif; min-height: 38px; padding: 6px 13px; border-radius: 999px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
-.asks button:hover { background: var(--ink); color: #fff; }
-.say { display: flex; gap: 8px; padding: 0 18px 16px; }
+.msg ul { margin: 8px 0; padding-left: 18px; }
+.msg ul:last-child { margin-bottom: 0; }
+.msg li + li { margin-top: 6px; }
+.msg p + p { margin-top: 10px; }
+.msg img { border-radius: 8px; margin: 2px 0 10px; }
+.dots { display: flex; gap: 6px; padding: 16px; }
+.dots i { width: 8px; height: 8px; border-radius: 2px; background: var(--violet); animation: dot 1s infinite; }
+.dots i:nth-child(2) { animation-delay: .15s; }
+.dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 0%, 60%, 100% { transform: none; opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
+.read { align-self: flex-end; width: 90%; margin-top: -6px; font-size: 14px; line-height: 1.4; color: #544B6B; }
+.read summary { list-style: none; width: fit-content; margin-left: auto; padding: 4px 0; text-align: right; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.read summary::-webkit-details-marker { display: none; }
+.why { margin-top: 4px; padding: 12px 14px; border: 2px solid #D5CCEC; border-radius: 12px; display: grid; gap: 8px; color: var(--ink); }
+.bar { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; }
+.bar .n { font-variant-numeric: tabular-nums; }
+.bar i { grid-column: 1 / -1; height: 6px; border-radius: 2px; background: var(--violet); }
+.asks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.asks button { font: 600 15px/1.2 Archivo, Arial, sans-serif; min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--violet); background: none; color: var(--violet); text-align: left; cursor: pointer; }
+.asks button:hover { background: var(--violet); color: #fff; }
+.say { display: flex; gap: 8px; padding: 12px 18px 16px; border-top: 2px solid #E3DCF3; }
 .say input { flex: 1; min-width: 0; min-height: 46px; padding: 0 14px; font: 400 16px Archivo, Arial, sans-serif; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 12px; }
 .say button { min-height: 46px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font: 600 16px Archivo, Arial, sans-serif; cursor: pointer; }
+.say :focus-visible { outline-offset: 2px; }
+@media (max-width: 700px) {
+  /* no celular a conversa ocupa a tela toda e o botão de fechar fica no topo dela */
+  .chat { inset: 0; width: auto; height: 100vh; height: 100dvh; border: 0; border-radius: 0; }
+  .chat-on, .chat-on body { overflow: hidden; }
+  .chat-on .fab { display: none; }
+}
 
 @media (max-width: 700px) {
   h1 { font-size: 16.6vw; margin-block: 24px auto; padding: 0; }
@@ -253,4 +284,4 @@ footer { margin-top: 56px; font-size: 16px; padding-right: 80px; }
   .intro p:not(.motto) { font-size: 18px; }
   footer { padding-right: 76px; }
 }
-@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } html { scroll-behavior: auto; } .chat { animation: none; } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } html { scroll-behavior: auto; } .chat, .dots i { animation: none; } }

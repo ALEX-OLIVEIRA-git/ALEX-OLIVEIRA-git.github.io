@@ -7,7 +7,7 @@
 //   oculto: true      guarda o projeto aqui sem mostrar no site
 //
 //   id, titulo, frase obrigatórios (id sem espaço nem acento: vira o endereço projeto.html#id)
-//   curto             nome curto para a barra de navegação
+//   curto             nome curto para a barra de navegação e para o chatbot
 //   imagem            de preferência na proporção 16:9 (1200 x 675), dentro da pasta img/
 //   objeto            desenho 3D: camera, page, bars, coin, calendar, robot, bubble, code ou envelope.
 //                     Sem objeto, usa "code".
@@ -103,11 +103,11 @@ var PROJETOS = [
     destaque: true,
     titulo: "O chatbot deste site",
     curto: "Chatbot do site",
-    frase: "Ele responde sobre o meu trabalho, mostra como entendeu cada frase e admite quando não sabe.",
-    texto: "É o ícone de conversa no canto da tela. As respostas são escritas à mão, e tudo acontece no navegador: nada do que você digita é enviado ou guardado.",
+    frase: "Ele responde sobre o meu trabalho, lembra do assunto e admite quando não sabe.",
+    texto: "É o ícone de conversa no canto da tela. Entende erros de digitação, pergunta de volta quando fica em dúvida e mostra como chegou a cada resposta. Tudo acontece no navegador: nada do que você digita é enviado.",
     tecnologias: "JavaScript, desenho de conversa e classificação de texto",
     imagem: "img/chatbot-site.webp",
-    descricaoDaImagem: "Conversa com o chatbot: ele reconhece uma pergunta sobre projetos e admite que não entendeu outra.",
+    descricaoDaImagem: "Conversa com o chatbot: ele responde sobre a reserva de salas e continua no mesmo projeto na pergunta seguinte.",
     objeto: "robot",
     chat: "Conversar com ele",
     caso: [
@@ -116,25 +116,28 @@ var PROJETOS = [
         "O desafio foi fazer um bot útil que também mostrasse o raciocínio por trás dele."
       ] },
       { titulo: "Como ele entende", itens: [
-        ["Compara com exemplos", "Cada assunto tem frases de exemplo. O bot procura a mais parecida com a sua, dando mais peso às palavras raras."],
-        ["Mostra a semelhança", "Abaixo de cada pergunta aparece o assunto que ele entendeu e o quanto a frase se parece com os exemplos."],
-        ["Sabe parar", "Abaixo de 42% de semelhança, ele não arrisca: diz que não sabe e indica o e-mail."]
+        ["Compara com exemplos", "Cada assunto tem frases de exemplo. O bot procura a mais parecida com a sua, dando mais peso às palavras que só aparecem naquele assunto."],
+        ["Lembra da conversa", "Depois de falar do Vetrama, basta perguntar \"como foi testado?\". Sem um projeto na conversa, ele pergunta de qual."],
+        ["Pergunta antes de chutar", "Quando dois assuntos ficam próximos, ele mostra as opções. Quando nada se parece, diz que não sabe e indica o e-mail."],
+        ["Mostra o raciocínio", "Tocar em \"Entendi\", abaixo de cada frase, revela o assunto, a semelhança e os erros de digitação corrigidos."]
       ] },
-      { titulo: "O que os testes corrigiram", textos: [
-        "A primeira versão errou frases simples. Estas três mudaram o bot:"
+      { titulo: "O que os testes mostraram", textos: [
+        "A primeira versão respondia uma frase por vez e errava com segurança. Com 50 perguntas que nenhuma das duas versões tinha visto, o resultado foi este:"
       ], tabela: [
-        ["A pessoa escreveu", "Antes", "O que mudou", "Agora"],
-        ["me conta dos teus projetos", "Não reconheceu", "Passou a ignorar palavras como \"me conta\" e \"teus\"", "Projetos"],
-        ["trabalha com ia?", "Achou que era sobre o próprio bot", "Ganhou um exemplo com essa frase", "Chatbots"],
-        ["você fala inglês?", "Respondeu sobre o Vetrama", "\"Fala\" deixou de contar como pista", "Admite que não sabe"]
-      ], depois: "O terceiro caso é o mais importante. Uma resposta errada dita com segurança custa mais confiança do que um \"não sei\"." },
+        ["Resultado em 50 perguntas novas", "Antes", "Agora"],
+        ["Respondeu certo", "8", "33"],
+        ["Perguntou de volta com a opção certa", "0", "5"],
+        ["Não respondeu ou não ajudou", "21", "8"],
+        ["Respondeu errado", "21", "4"]
+      ], depois: "Os acertos subiram de 8 para 33 e os erros caíram de 21 para 4. Parte da diferença vem dos detalhes dos projetos, que a primeira versão não conhecia. O número que mais importa é o dos erros: uma resposta errada dita com segurança custa mais confiança do que um \"não sei\"." },
       { titulo: "Decisões que fizeram diferença", itens: [
-        ["Respostas escritas, sem IA generativa", "Num site que fala de uma pessoa real, inventar uma informação seria pior do que não responder."],
-        ["Toda resposta leva a algum lugar", "Cada uma aponta para a parte do site onde está o detalhe, ou para o contato."],
+        ["Respostas prontas, sem IA generativa", "Num site que fala de uma pessoa real, inventar uma informação seria pior do que não responder."],
+        ["Uma fonte só", "O que ele diz de cada projeto vem do mesmo texto destas páginas. Projeto novo no site já entra na conversa."],
+        ["Reconhecer o que é de fora", "Piada, clima e receita de bolo têm um assunto próprio, para o bot não forçar uma resposta parecida."],
         ["Assuntos delicados vão para uma pessoa", "Salário, proposta e disponibilidade não são decididos pelo bot. Ele passa o e-mail."]
       ] },
       { titulo: "O que eu mediria com mais visitas", textos: [
-        "Quantas perguntas ficam sem resposta, quais se repetem e quantas conversas terminam em contato. Hoje o bot não guarda nada, então essa medição só viria com o aviso e a permissão de quem visita."
+        "Quantas perguntas ficam sem resposta, quais se repetem e quantas conversas terminam em contato. Hoje a conversa some quando a aba é fechada, então essa medição só viria com o aviso e a permissão de quem visita."
       ] }
     ]
   },

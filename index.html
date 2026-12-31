@@ -172,13 +172,18 @@
 
 <!-- ===== CHATBOT ===== -->
 <aside class="chat" id="chat" aria-label="Chatbot do Alex" hidden>
-  <h2>Pergunte ao chatbot</h2>
-  <p class="note">Ele mostra como entendeu cada frase. Nada sai do seu navegador.</p>
+  <header>
+    <div>
+      <h2>Chatbot do Alex</h2>
+      <p class="note">Respostas prontas, sem IA generativa. Nada sai do seu navegador.</p>
+    </div>
+    <button id="chat-new" type="button" aria-label="Recomeçar a conversa" title="Recomeçar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.300-5.200M5 4v4.500h4.500" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button id="chat-close" type="button" aria-label="Fechar a conversa" title="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg></button>
+  </header>
   <div class="log" id="log" role="log" aria-live="polite" aria-label="Conversa" tabindex="0"></div>
-  <div class="asks" id="asks"></div>
   <form class="say" id="say">
     <label class="sr" for="q">Sua pergunta</label>
-    <input id="q" type="text" maxlength="160" autocomplete="off" placeholder="Escreva do seu jeito">
+    <input id="q" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Escreva do seu jeito">
     <button type="submit">Enviar</button>
   </form>
 </aside>
@@ -190,6 +195,8 @@
 <script src="js/projetos.js"></script>
 <script src="js/site.js"></script>
 <script src="js/menu.js"></script>
+<script src="js/bot-dados.js"></script>
+<script src="js/bot-motor.js"></script>
 <script src="js/bot.js"></script>
 <script type="module" src="js/cena.js"></script>
 </body>

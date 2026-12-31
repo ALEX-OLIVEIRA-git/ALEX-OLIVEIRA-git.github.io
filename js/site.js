@@ -112,6 +112,13 @@ if (YEAR) YEAR.textContent = new Date().getFullYear();
   req.then(function (repos) {
     var byName = {};
     repos.forEach(function (r) { byName[r.name.toLowerCase()] = r; });
+    // O chatbot usa isto para responder "tem o código?"
+    PROJETOS.forEach(function (p) {
+      p.codigoAberto = (p.codigo || []).map(function (c) {
+        var r = c.slice(1).map(function (n) { return byName[n.toLowerCase()]; }).filter(Boolean)[0];
+        return r && [c[0], r.html_url];
+      }).filter(Boolean);
+    });
     pending.forEach(function (x) {
       var r = x.names.map(function (n) { return byName[n.toLowerCase()]; }).filter(Boolean)[0];
       if (!r) return;
